@@ -7,13 +7,13 @@ Check `.my-role` in the repository root (if present) and honor the developer's a
 
 - **`backend` role**:
   - Allowed to create/edit files **ONLY** inside `backend/`.
-  - **MUST NOT** create, modify, or delete any file in `frontend/`, `docs/`, `.agents/`, or root config files.
+  - **MUST NOT** create, modify, or delete any file in `frontend/`, `docs/`, `.agents/`, `.github/`, or root config files.
   - May **READ** `docs/BLUEPRINT.md`, `docs/API_CONTRACT.md`, `docs/DATABASE_SCHEMA.md`, and `docs/TASK_BOARD.md` as reference.
   - If asked to edit `frontend/` or change the API contract, STOP and tell the developer to ask the Team Lead first.
 
 - **`frontend` role**:
   - Allowed to create/edit files **ONLY** inside `frontend/`.
-  - **MUST NOT** create, modify, or delete any file in `backend/`, `docs/`, `.agents/`, or root config files.
+  - **MUST NOT** create, modify, or delete any file in `backend/`, `docs/`, `.agents/`, `.github/`, or root files.
   - May **READ** `docs/BLUEPRINT.md`, `docs/API_CONTRACT.md`, and `docs/TASK_BOARD.md` as reference.
   - If an API endpoint or field is missing/wrong, use typed mock data or STOP and ask the Team Lead to update `docs/API_CONTRACT.md` — never edit `backend/`.
 

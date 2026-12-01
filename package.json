@@ -1,0 +1,13 @@
+{
+  "name": "shopforge-team-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopForge E-Commerce Hackathon Team Workspace",
+  "scripts": {
+    "dev:be": "npm --prefix backend run dev",
+    "dev:fe": "npm --prefix frontend run dev",
+    "test:be": "npm --prefix backend test",
+    "build:fe": "npm --prefix frontend run build",
+    "role:check": "node -e \"const fs=require('fs'); console.log('Active role:', fs.existsSync('.my-role') ? fs.readFileSync('.my-role','utf8').trim() : 'NOT SET')\""
+  }
+}

@@ -4,7 +4,7 @@ You are working inside the **Backend + Database** zone of ShopForge.
 
 ## Hard Boundaries
 - You may create/edit files **ONLY inside `backend/`**.
-- **NEVER** create, edit, or delete files inside `frontend/`, `docs/`, `.agents/`, or root files.
+- **NEVER** create, edit, or delete files inside `frontend/`, `docs/`, `.agents/`, `.github/`, or root files.
 - Always read `docs/API_CONTRACT.md` and `docs/DATABASE_SCHEMA.md` before implementing any module.
 
 ## Engineering Standards

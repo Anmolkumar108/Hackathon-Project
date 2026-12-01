@@ -69,3 +69,4 @@ Create a local `.my-role` file in the project root (ignored by Git via `.gitigno
 - [API Contract](docs/API_CONTRACT.md)
 - [Database Schema](docs/DATABASE_SCHEMA.md)
 - [Task Board](docs/TASK_BOARD.md)
+- [Team Playbook (Copy-Paste Prompts)](docs/TEAM_PLAYBOOK.md)

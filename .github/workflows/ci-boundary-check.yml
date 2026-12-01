@@ -1,0 +1,103 @@
+name: PR Boundary & Build Guard
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  boundary-and-safety-check:
+    name: Enforce Folder Ownership & Secrets Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check Changed Files Against Role Branch
+        shell: bash
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          BRANCH="${{ github.head_ref }}"
+          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+
+          echo "PR Branch: $BRANCH"
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+
+          # 1. Block forbidden secret/local files
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            if [[ "$file" =~ (^|/)\.env($|\.) && ! "$file" =~ \.env\.example$ ]]; then
+              echo "::error::Forbidden secret file committed: $file"
+              exit 1
+            fi
+            if [[ "$file" == ".my-role" || "$file" =~ \.(db|sqlite|sqlite3)$ ]]; then
+              echo "::error::Forbidden local file committed: $file"
+              exit 1
+            fi
+          done <<< "$CHANGED_FILES"
+
+          # 2. Enforce backend branch folder boundary
+          if [[ "$BRANCH" == feat/be-* || "$BRANCH" == fix/be-* ]]; then
+            while IFS= read -r file; do
+              [ -z "$file" ] && continue
+              if [[ "$file" != backend/* ]]; then
+                echo "::error::Backend branch ($BRANCH) modified non-backend file: $file"
+                exit 1
+              fi
+            done <<< "$CHANGED_FILES"
+          fi
+
+          # 3. Enforce frontend branch folder boundary
+          if [[ "$BRANCH" == feat/fe-* || "$BRANCH" == fix/fe-* ]]; then
+            while IFS= read -r file; do
+              [ -z "$file" ] && continue
+              if [[ "$file" != frontend/* ]]; then
+                echo "::error::Frontend branch ($BRANCH) modified non-frontend file: $file"
+                exit 1
+              fi
+            done <<< "$CHANGED_FILES"
+          fi
+
+  backend-verify:
+    name: Backend Typecheck & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify Backend if Initialized
+        working-directory: backend
+        run: |
+          if [ ! -f package.json ]; then
+            echo "Backend not initialized yet; skipping."
+            exit 0
+          fi
+          npm ci
+          if [ -f prisma/schema.prisma ]; then
+            npx prisma generate
+          fi
+          npx tsc --noEmit
+          npm test --if-present
+
+  frontend-verify:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify Frontend if Initialized
+        working-directory: frontend
+        run: |
+          if [ ! -f package.json ]; then
+            echo "Frontend not initialized yet; skipping."
+            exit 0
+          fi
+          npm ci
+          npx tsc --noEmit
+          npm run build

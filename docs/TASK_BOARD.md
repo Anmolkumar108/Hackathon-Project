@@ -5,11 +5,12 @@ Legend: `[ ]` Pending | `[/]` In Progress | `[x]` Done
 ---
 
 ## Phase 0 — Team Lead Setup (`role: lead`)
-- [x] Clean workspace and create `.gitignore`, `README.md`, `GEMINI.md`
-- [x] Write `docs/BLUEPRINT.md`, `docs/API_CONTRACT.md`, `docs/DATABASE_SCHEMA.md`
+- [x] Clean workspace and create `.gitignore`, `.gitattributes`, `.editorconfig`, `README.md`, `GEMINI.md`
+- [x] Write `docs/BLUEPRINT.md`, `docs/API_CONTRACT.md`, `docs/DATABASE_SCHEMA.md`, `docs/TEAM_PLAYBOOK.md`
 - [x] Configure `.agents/` skills & `hooks.json` role-guard
-- [ ] Commit & push blueprint to `main` and enable GitHub Branch Protection on `main`
-- [ ] Share setup steps with Backend Dev and Frontend Dev (create `.my-role`)
+- [x] Add `.github/pull_request_template.md` and `.github/workflows/ci-boundary-check.yml`
+- [ ] Merge Leader PR (`chore/init-blueprint`) into `main` on GitHub
+- [ ] Assign Phase 1 to Backend Dev (`feat/be-core-api`) and Frontend Dev (`feat/fe-premium-storefront`)
 
 ---
 
